@@ -1,0 +1,4 @@
+.wrangler
+.DS_Store
+# Reads private result folders next door
+build.py

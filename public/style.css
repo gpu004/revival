@@ -1,0 +1,62 @@
+/* Sibling of the GPU tester site: black page, grey panels, lanes of cells. Hollow red always means it failed. */
+@font-face{font-family:JB;src:url(jb.woff2);font-display:swap}
+@font-face{font-family:Geist;src:url(geist.woff2);font-weight:100 900;font-display:swap}
+:root{--red:#ff5f57;--yellow:#f7c948;--green:#5fd38d;--dim:#9a9a9a;--cell:#2b2b2b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:#000;color:#fff;scroll-behavior:smooth}
+body{font:17px/27px Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{all:unset;box-sizing:border-box;cursor:pointer}
+:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.shell{max-width:1240px;margin:0 auto;padding:28px 32px 120px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:0 48px}
+.side{position:sticky;top:28px;align-self:start;font:15px/32px JB,monospace}
+.side a{display:flex;gap:12px;color:#aaa}.side a:hover{color:#fff}
+.side kbd{font:inherit;color:#7d7d7d;width:3ch}.side a:hover kbd{color:var(--green)}
+.side .me{color:#fff;margin-bottom:20px}
+h1{font:400 34px/42px JB,monospace;letter-spacing:-.02em;margin-bottom:12px}
+h2{font:400 24px/32px JB,monospace;letter-spacing:-.01em;margin:104px 0 12px;scroll-margin-top:28px}
+p{color:var(--dim);max-width:66ch}
+.lead{font-size:20px;line-height:30px}.lead b{font-weight:400;color:#fff}
+.small{font-size:15px;line-height:24px;margin-top:14px}
+p a,.card a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}p a:hover,.card a:hover{color:#fff}
+.stage{background:#101010;padding:28px;margin-top:28px}
+.lanes{display:grid;gap:4px}
+.lane{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:12px;font:13px/1.3 JB,monospace;color:#8f8f8f}
+.cells{display:grid;grid-template-columns:repeat(52,minmax(0,1fr));gap:3px}
+.cells>*{height:18px;background:var(--cell);position:relative}
+.full.hit{background:var(--green)}.light.hit{background:var(--yellow)}
+.fail.hit{background:none;box-shadow:inset 0 0 0 2px var(--red)}
+.off.hit{background:none;box-shadow:inset 0 0 0 1px #777}
+.cells button:hover,.cells button:focus-visible,.cells .on{outline:2px solid #fff;outline-offset:1px;z-index:1}
+@keyframes land{0%{background:var(--cell);box-shadow:none;transform:none}35%{background:#fff;transform:translateY(-9px)}70%{transform:translateY(2px)}}
+.hit{animation:land .42s ease-out var(--wait,0s) backwards}
+@keyframes thud{20%{transform:translateY(5px)}50%{transform:translateY(-2px)}}
+.thud{animation:thud .28s ease-out}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap;margin-top:24px;font:15px/24px JB,monospace;color:#8f8f8f}
+.bar button{padding:7px 14px;color:#000;background:#fff}.bar button:hover{background:var(--green)}
+.bar button[disabled]{opacity:.4;pointer-events:none}
+.w{color:#fff}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}
+.card{font:15px/25px JB,monospace;color:var(--dim);margin-top:20px;min-height:125px;overflow-wrap:anywhere}
+.card button{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.card button:hover{color:#fff}
+.card pre{font:13px/20px JB,monospace;color:#bbb;background:#000;padding:16px;margin-top:14px;max-height:340px;overflow:auto;white-space:pre-wrap;font-variant-ligatures:none}
+.causes .lane,.climbs .lane{grid-template-columns:240px minmax(0,1fr)}
+.causes .cells{grid-template-columns:repeat(19,minmax(0,1fr))}.causes .cells>*,.climbs .cells>*{height:26px}
+.causes .fail.hit:hover,.causes .fail.on{background:var(--red)}
+.climbs .cells{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.climbs .before{background:none}.climbs .axis>*{background:none;height:auto;text-align:center;font-size:12px}
+.climbs .skipped{background:#1c1c1c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:36px 40px;margin-top:28px}
+.grid>*{color:var(--dim)}.grid h3{font:400 17px/28px JB,monospace;color:#fff}
+.end{margin-top:96px}
+@media(max-width:800px){
+.shell{display:block;padding:20px 16px 80px}
+.side{position:static;display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:24px}.side .me{width:100%;margin:0}.side a{gap:6px}.side kbd{display:none}
+h1{font-size:27px;line-height:34px}.lead{font-size:18px;line-height:27px}h2{margin-top:76px;font-size:22px;line-height:30px}
+.stage{margin-inline:-16px;padding:20px 16px}
+.lanes{gap:9px}.lane{align-items:start;gap:10px;grid-template-columns:52px minmax(0,1fr)}
+.cells{grid-template-columns:repeat(13,minmax(0,1fr))}
+.causes .lane,.climbs .lane{grid-template-columns:1fr;gap:4px}.causes .cells{grid-template-columns:repeat(13,minmax(0,1fr))}
+.climbs .axis>:nth-child(even){visibility:hidden}.climbs .axis>*{overflow:visible;font-size:11px}
+.card{font-size:14px;line-height:23px;min-height:170px}.grid{grid-template-columns:1fr;gap:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hit,.thud{animation:none}}

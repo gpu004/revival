@@ -1,0 +1,13 @@
+/* The lab notes in the homepage's colours. Loaded after notes/style.css. */
+@font-face{font-family:JB;src:url(jb.woff2);font-display:swap}
+@font-face{font-family:Geist;src:url(geist.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mut:#9a9a9a;--line:#2a2a2a;--soft:#101010;--slab:#101010;--slabink:#fff;--full:#5fd38d;--lite:#f7c948;--no:#ff5f57;--off:#666;--third:#b794ff;--link:#8bb8ff}
+body{font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.big,nav,.slab b,.btn,.seg button{font-family:JB,monospace;font-weight:400}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.25;max-width:28ch}
+h2{font-size:23px}h3{font-size:18px}
+nav a[aria-current]{font-weight:400;border-color:var(--full)}
+.slab,.note,.stage,pre,.btn,.seg button,select,input[type=search],#pop,#tip,.dots a,.tag{border-radius:0}
+.slab b{color:var(--full)}
+pre,code{font-family:JB,monospace}
+nav{display:flex}nav .w{flex:1}nav a[href="../"]{color:#fff;padding-inline:16px}

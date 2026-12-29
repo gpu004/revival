@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All 385 projects</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../notes.css"></head><body>
+<style>.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}.f label{font-size:14px;color:var(--mut);display:block}.f select,.f input{width:100%;margin-top:3px;color:var(--ink)}.f .s{grid-column:span 2}@media(max-width:420px){.f .s{grid-column:auto}}
+.pj>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding-right:36px}.pj>summary>small{grid-column:1}.pj>summary>.tag{grid-row:1;grid-column:2;align-self:start}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;margin:0 0 16px;font-size:16px}dt{color:var(--mut)}dd{margin:0}@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}.pj>summary{grid-template-columns:minmax(0,1fr)}.pj>summary>.tag{grid-row:auto;grid-column:1;justify-self:start}}</style>
+<header><div class="w"><h1>All 385 projects</h1><p>Find a project, then open it to see the commands, the output and the reason for the result.</p></div></header>
+<div class="w"><form class="f" onsubmit="return false"><label class="s">Search name, description or cause<input type="search" id="q" placeholder="redis, compiler, websocket…"></label>
+<label>Result<select id="st"><option value="">All</option><option value="works">Works</option><option value="full">Works, main function</option><option value="lite">Works, light test</option><option value="bad">Did not pass</option></select></label>
+<label>Type<select id="type"><option value="">All</option></select></label><label>Cause of failure<select id="cause"><option value="">All</option></select></label>
+<label>Released from<select id="from"></select></label><label>Released to<select id="to"></select></label>
+<label>Sort by<select id="so"><option value="s">Most stars</option><option value="o">Oldest release</option><option value="r">Newest release</option><option value="n">Name</option><option value="t">Longest set-up</option></select></label></form>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px"><b id="n" aria-live="polite" style="font-size:20px"></b><button class="btn" id="rd" type="button">Open one at random</button><button class="btn" id="cl" type="button">Clear filters</button></div>
+<div id="li"></div><button class="btn" id="mo" type="button" style="margin:20px 0">Show more</button></div>
+<footer><div class="w">Stars, archive status and last commit come from GitHub on 28 December 2026. Only the last part of long logs is included. The full logs are in <code>revival-300/results/jobs/</code>.</div></footer>
+<script src="data/projects.js"></script><script src="data/logs.js"></script>
+<script src="app.js"></script><script>{
+const F=['q','st','type','cause','from','to','so'],E=Object.fromEntries(F.map(i=>[i,$('#'+i)])),uq=new URLSearchParams(location.search),yr=p=>+p.rd.slice(0,4);
+E.type.innerHTML+=[...new Set(P.map(p=>p.c))].map(c=>`<option value="${esc(c)}">${TYPE[c]||c}</option>`).join('');
+E.cause.innerHTML+=[...new Set(P.map(p=>p.ca).filter(Boolean))].map(c=>`<option value="${c}">${CAUSE[c]}</option>`).join('');
+const Y=[...new Set(P.map(yr))].sort((a,b)=>a-b);E.from.innerHTML='<option value="0">Any year</option>'+Y.map(y=>`<option>${y}</option>`).join('');E.to.innerHTML='<option value="2100">Any year</option>'+Y.map(y=>`<option>${y}</option>`).join('');
+for(const i of F)if(uq.get(i)&&[...(E[i].options||[])].some(o=>o.value===uq.get(i)))E[i].value=uq.get(i);if(uq.get('q'))E.q.value=uq.get('q');
+const block=(t,s)=>s?`<p style="margin:0 0 4px">${t}</p><pre tabindex="0">${esc(s)}</pre>`:'';
+function body(p){const l=L[p.id]||[],ok=p.st==='works';let s;
+ if(ok)s=p.t1?`It failed to ${p.t1.stage} in <code>${p.t1.world}</code>, then passed in <code>${p.w}</code>, which the hammer tried by itself.`:`It passed in <code>${esc(p.w)}</code>, with packages from around ${p.rd}.`;
+ else if(p.st==='fail')s=`It failed during ${p.sg==='install'?'installation':'the test'}: ${esc(p.cd)}.`+(p.t2?` The hammer also tried <code>${p.t2.world}</code>, and that failed too.`:'');
+ else if(p.st==='unsupported')s='The hammer cannot take this project. It is only published for JRuby.';else s='Our server could not test it: '+esc(p.cd)+'.';
+ if(p.dep==='light'&&ok)s+=' The test only shows that it starts.';if(p.fr)s+=` The first scored run gave “${p.fr==='fail'?'fails':p.fr}”, because of a mistake on our side that was then corrected.`;
+ const C={works:'passed',fail:'failed',unsupported:'not supported','hammer error':'not really tested (our setup broke)'};
+ return `<p>${s}</p><dl><dt>Version</dt><dd>${esc(p.v)||'none found'}, released ${p.rd}</dd><dt>Last commit</dt><dd>${p.lc}${p.ar?', archived on GitHub':''}</dd><dt>Set-up time</dt><dd>${p.ss?(+p.ss).toLocaleString('en')+' seconds':'not recorded'}</dd>${p.b?`<dt>Benchmark</dt><dd>${esc(p.b)}</dd>`:''}
+ <dt>Source</dt><dd><a href="${esc(p.u)}">${esc(p.u.replace('https://',''))}</a></dd></dl>
+ ${l[0]?`<details${p.sg==='install'?' open':''}><summary>How it was installed</summary><div>${block('Commands',l[0])}${block('End of the output',l[1])}</div></details>`:''}${l[2]&&l[3]?`<details${p.sg==='test'?' open':''}><summary>How it was tested</summary><div>${block('Commands',l[2])}${block('End of the output',l[3])}</div></details>`:''}
+ <details><summary>Other hammers, not final</summary><div><dl><dt>Everything at today’s versions</dt><dd>${p.la?`${C[p.la]}${p.lw?` in <code>${esc(p.lw)}</code>`:''} (first pass; many of these runs are being repeated)`:'no result yet'}</dd><dt>CodeRevival</dt><dd>${p.cr?C[p.cr]+(p.ct?`. The tool itself reported ${p.ct==='success'?'success':'failure'}`:''):'no result yet'}</dd></dl><p><a href="climb.html">What these runs mean</a></p></div></details>`}
+let cur=[],max=60;
+const row=p=>`<details class="pj" id="${p.id}"><summary><span>${esc(p.n)}</span><small>${esc(p.d)} · ${p.s.toLocaleString('en')} stars · released ${p.rd.slice(0,4)}</small><span class="tag r-${kind(p)}">${p.st==='works'?(p.dep==='light'?'Works, light test':'Works'):p.st==='fail'?'Fails':p.st==='unsupported'?'Unsupported':'Hammer error'}</span></summary><div></div></details>`;
+function list(){$('#li').innerHTML=cur.slice(0,max).map(row).join('')||'<p>No project matches these filters. Clear one of them to see more.</p>';$('#mo').hidden=cur.length<=max;for(const d of $$('.pj'))d.addEventListener('toggle',e=>{if(e.target===d&&d.open&&!d.lastChild.firstChild){d.lastChild.innerHTML=body(P.find(p=>p.id===d.id));prep(d)}})}
+function run(){const v=k=>E[k].value,q=v('q').toLowerCase().trim().split(/\s+/);
+ cur=P.filter(p=>{const k=kind(p),h=(p.n+' '+p.d+' '+p.cd+' '+p.w).toLowerCase();return q.every(w=>h.includes(w))&&(!v('st')||v('st')===k||v('st')==='works'&&p.st==='works'||v('st')==='bad'&&p.st!=='works')&&(!v('type')||p.c===v('type'))&&(!v('cause')||p.ca===v('cause'))&&yr(p)>=+v('from')&&yr(p)<=+v('to')});
+ const S={s:(a,b)=>b.s-a.s,o:(a,b)=>a.rd<b.rd?-1:1,r:(a,b)=>a.rd>b.rd?-1:1,n:(a,b)=>a.n.toLowerCase()<b.n.toLowerCase()?-1:1,t:(a,b)=>(+b.ss||0)-(+a.ss||0)};cur.sort(S[v('so')]);
+ const w=cur.filter(p=>p.st==='works').length;$('#n').textContent=cur.length?`${cur.length} projects, ${w} work (${Math.round(w/cur.length*100)}%)`:'No projects';list()}
+const clear=()=>{for(const i of F)E[i].value=i==='from'?'0':i==='to'?'2100':i==='so'?'s':''};
+function open1(id){let i=cur.findIndex(p=>p.id===id);if(i<0){clear();max=60;run();i=cur.findIndex(p=>p.id===id)}if(i<0)return;if(i>=max){max=i+20;list()}const d=document.getElementById(id);d.open=true;d.scrollIntoView();d.firstChild.focus({preventScroll:true})}
+for(const i of F)E[i].addEventListener('input',()=>{max=60;run()});
+$('#cl').onclick=()=>{clear();history.replaceState(null,'',location.pathname);max=60;run()};$('#mo').onclick=()=>{max+=100;list()};$('#rd').onclick=()=>{if(cur.length)open1(cur[Math.floor(Math.random()*cur.length)].id)};
+run();$('header .w').dataset.no=1;if(location.hash)setTimeout(()=>open1(decodeURIComponent(location.hash.slice(1))),40);addEventListener('hashchange',()=>open1(decodeURIComponent(location.hash.slice(1))));
+ready()}</script></body></html>

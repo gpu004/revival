@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does old software still run?</title>
+<meta name="description" content="I put 385 old projects back in the year they were released and fixed nothing. 320 of them ran.">
+<meta property="og:title" content="Does old software still run?">
+<meta property="og:description" content="I put 385 old projects back in the year they were released and fixed nothing. 320 of them ran.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<div class="shell">
+<nav class="side" aria-label="Main">
+<a class="me" href="#top">revival</a>
+<a data-k="gs" href="#top"><kbd>gs</kbd>Swing</a>
+<a data-k="gw" href="#why"><kbd>gw</kbd>Why they die</a>
+<a data-k="gf" href="#forward"><kbd>gf</kbd>Forward</a>
+<a data-k="gr" href="#rule"><kbd>gr</kbd>The rule</a>
+<a data-k="gn" href="notes/"><kbd>gn</kbd>Lab notes</a>
+<a data-k="gh" href="https://github.com/gpu004/revival"><kbd>gh</kbd>GitHub</a>
+<a data-k="gm" href="https://dahiya.pages.dev"><kbd>gm</kbd>Tushar</a>
+</nav>
+<main id="top">
+<h1>Does old software still run?</h1>
+<p class="lead">I took 385 old projects, nearly all abandoned, and put each one back in the year it was released: that year's Linux, that year's language, that year's packages. <b>I fixed nothing.</b></p>
+
+<div class="stage">
+<div class="lanes" id="lanes"></div>
+<div class="bar"><span id="say" role="status">385 projects, by release year. Hit them all, or click one.</span><button id="swing">swing the hammer</button></div>
+<div class="card" id="card" aria-live="polite"></div>
+</div>
+<noscript><p>320 of the 385 ran. The squares need JavaScript.</p></noscript>
+
+<h2 id="why">Mostly, the internet forgot them</h2>
+<p>63 projects failed. The top reason isn't bad code. It's that something they download is gone. Google Code closed, and ngrok 1 went with it. A time machine can hide what's too new, but it can't bring back what was deleted.</p>
+<div class="stage">
+<div class="lanes causes" id="causes"></div>
+<div class="card" id="cause-card" aria-live="polite"></div>
+</div>
+
+<h2 id="forward">Now push them forward</h2>
+<p>Going back in time works. So how far forward can a project come before it breaks? Each row starts in its release year and moves towards today, taking newer languages and packages as it goes.</p>
+<div class="stage">
+<div class="lanes climbs" id="climbs"></div>
+<div class="card" id="climb-card" aria-live="polite"></div>
+</div>
+<p class="small">These are 10 trial runs that worked in their release year, not a score. Other trials failed from the start. The full run isn't in yet.</p>
+
+<h2 id="rule">One swing each</h2>
+<p>Give a person or an AI an afternoon and most old software will run. But that measures the person. I wanted to know how good the hammer is, so the projects are only the nails.</p>
+<div class="grid">
+<div><h3>Nothing gets patched</h3>The source stays exactly as its authors left it, even when the fix is one line.</div>
+<div><h3>Same hammer for everyone</h3>Every project gets the same steps. The setup comes from its own documentation.</div>
+<div><h3>Installing doesn't count</h3>A web server has to answer. A compiler has to compile.</div>
+<div><h3>Failing is fine</h3>I read the log once, write down why, and move on.</div>
+</div>
+
+<h2 id="limits">What this can't tell you</h2>
+<div class="grid">
+<div><h3>59 of the passes are light</h3>Those tests only show that the project starts, not that its features work. They're the yellow squares.</div>
+<div><h3>I mostly rechecked the failures</h3>The first run scored 305. Fixing my own mistakes took it to 320, and I looked for those mainly among the failures.</div>
+<div><h3>Two weren't really tested</h3>One needs a processor newer than my server's. The other only comes for JRuby.</div>
+<div><h3>Reasons are one reading deep</h3>I didn't try any repair to confirm why something failed.</div>
+</div>
+<p class="end">Every command and log is in the <a href="notes/">lab notes</a>, and the results table is <a href="https://github.com/gpu004/revival">on GitHub</a>. Made by <a href="https://dahiya.pages.dev">Tushar Dahiya</a>, December 2026.</p>
+</main>
+</div>
+<script src="data.js"></script>
+<script src="page.js"></script>
+</html>
