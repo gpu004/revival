@@ -1,8 +1,8 @@
 # Revival
 
-**Does old software still run?** Swing the hammer: **[tushar-revival.pages.dev](https://tushar-revival.pages.dev)**
+**Does old software still run?** Swing the hammer: **[revival-hammer.pages.dev](https://revival-hammer.pages.dev)**
 
-[![385 old projects by release year, coloured by whether they still run](docs/screenshot.png)](https://tushar-revival.pages.dev)
+[![385 old projects by release year, coloured by whether they still run](docs/screenshot.png)](https://revival-hammer.pages.dev)
 
 I took 385 old projects, nearly all abandoned, and put each one back in the year it was released: that year's Linux, language and packages. I fixed nothing.
 

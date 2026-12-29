@@ -16,7 +16,7 @@ SELECT
     count() AS pageviews
 FROM events
 WHERE event = '$pageview'
-  AND properties.$host = 'tushar-revival.pages.dev'
+  AND properties.$host = 'revival-hammer.pages.dev'
   AND NOT properties.$virt_is_bot
   AND timestamp >= now() - INTERVAL 30 DAY
 ```
@@ -29,7 +29,7 @@ SELECT
     count() AS opens
 FROM events
 WHERE event = 'link_opened'
-  AND properties.$host = 'tushar-revival.pages.dev'
+  AND properties.$host = 'revival-hammer.pages.dev'
   AND NOT properties.$virt_is_bot
   AND timestamp >= now() - INTERVAL 30 DAY
 GROUP BY link

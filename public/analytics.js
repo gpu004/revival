@@ -1,6 +1,6 @@
 // Anonymous visitor counts. Loaded as a module, after the page's own scripts, and nothing else depends on it.
 const TOKEN = 'phc_y9oSDn6H5Pmiua7j6udXSUzDN4k74rN33HUFZdEP42L6'; // public, meant for the browser
-const PRODUCTION = 'tushar-revival.pages.dev';
+const PRODUCTION = 'revival-hammer.pages.dev';
 const OWN_DEVICE = 'own-device';
 const NAMES = { 'https://github.com/gpu004/revival': 'github', 'https://dahiya.pages.dev/': 'tushar' };
 
